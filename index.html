@@ -1,202 +1,831 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-type="software" data-radius="sharp" data-buttons="arrow" data-motion="on">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>饱和电抗器 COMSOL 仿真 · 韩小梵</title>
-  <meta name="description" content="韩小梵的 COMSOL 仿真记录：饱和电抗器三维建模、铁芯与绕组结构、线圈激励设置和 50 Hz 磁通密度分布。">
-  <meta name="theme-color" content="#f2f0ea">
-  <meta property="og:title" content="饱和电抗器的 COMSOL 仿真 · 韩小梵">
-  <meta property="og:description" content="基于 COMSOL Multiphysics 的饱和电抗器三维建模与磁场仿真记录。">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>COMSOL 仿真大冒险｜饱和电抗器温升仿真</title>
+  <meta name="description" content="COMSOL 仿真大冒险：面向新手的饱和电抗器温升仿真，从案例背景、几何与材料、物理场到结果、结论与操作附录。">
+  <meta name="author" content="仿真初级召唤师">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#0b1116">
+  <meta property="og:title" content="COMSOL 仿真大冒险｜饱和电抗器温升仿真">
+  <meta property="og:description" content="从案例背景、几何与材料，到 50 Hz 磁场、温升公式与结果分析。">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="images/04-flux-density.webp">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css">
+  <meta property="og:image" content="images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="images/share.jpg">
+  <link rel="icon" type="image/jpeg" href="images/avatar.jpg">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.classList.add("js", "m-enter");
+    window.setTimeout(() => document.documentElement.classList.add("m-enter-done"), 700);
+  </script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳到主要内容</a>
 
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="韩小梵的 COMSOL 仿真笔记，返回顶部">
-        <span class="brand-mark" aria-hidden="true">HXF</span>
+    <div class="wrap nav-wrap">
+      <a class="brand" href="#top" aria-label="仿真初级召唤师的 COMSOL 仿真手册，回到顶部">
+        <span class="brand-mark" aria-hidden="true"><img src="images/avatar-cutout.webp" width="484" height="495" alt=""></span>
         <span class="brand-text">
-          <span class="brand-name">韩小梵</span>
-          <span class="brand-sub">COMSOL 仿真笔记</span>
+          <span class="brand-name">仿真初级召唤师</span>
+          <span class="brand-sub">COMSOL 仿真手册</span>
         </span>
       </a>
-      <p class="header-meta">
-        <span>COMSOL Multiphysics</span>
-        <span>50 Hz</span>
-      </p>
+
+      <nav class="primary-nav" aria-label="页面导航">
+        <a href="#roadmap">流程</a>
+        <a href="#course">步骤</a>
+        <a href="#ch04">结果</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn--primary nav-cta" href="#ch01">开始第 1 章</a>
+        <button class="menu-toggle js-only" id="menu-toggle" type="button" aria-label="打开教程目录" aria-controls="mobile-menu" aria-expanded="false">
+          <span>目录</span>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
     </div>
+    <div class="read-progress" aria-hidden="true"><span id="read-progress-fill"></span></div>
   </header>
 
-  <main id="main">
-    <section class="intro" aria-labelledby="page-title">
-      <div class="container">
-        <div class="intro-top">
-          <p class="eyebrow">Simulation notes · 001—004</p>
-          <p class="eyebrow">电磁场 / 三维建模 / 有限元</p>
-        </div>
+  <dialog class="mobile-menu" id="mobile-menu" aria-labelledby="mobile-menu-title">
+    <div class="mobile-menu__top">
+      <a class="brand" href="#top" aria-label="回到顶部">
+        <span class="brand-mark" aria-hidden="true"><img src="images/avatar-cutout.webp" width="484" height="495" alt=""></span>
+        <span class="brand-text">
+          <span class="brand-name">仿真初级召唤师</span>
+          <span class="brand-sub">COMSOL 仿真手册</span>
+        </span>
+      </a>
+      <button class="menu-close" id="menu-close" type="button" aria-label="关闭教程目录">
+        关闭
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
 
-        <div class="intro-main">
-          <h1 class="page-title" id="page-title">
-            饱和电抗器的<br>
-            <span class="title-accent">COMSOL 仿真。</span>
+    <div class="mobile-menu__scroll">
+      <p class="mobile-menu__label" id="mobile-menu-title">页面导航</p>
+      <nav class="mobile-menu__primary" aria-label="移动端页面导航">
+        <a href="#roadmap">建模流程</a>
+        <a href="#course">章节步骤</a>
+        <a href="#ch04">结果分析</a>
+      </nav>
+
+      <p class="mobile-menu__label">教程章节</p>
+      <nav class="mobile-menu__chapters" aria-label="教程章节目录">
+        <a href="#ch01" data-chapter="ch01"><span>01</span>案例背景与概述</a>
+        <a href="#ch02" data-chapter="ch02"><span>02</span>几何模型与材料定义</a>
+        <a href="#ch03" data-chapter="ch03"><span>03</span>物理场设置与边界条件</a>
+        <a href="#ch04" data-chapter="ch04"><span>04</span>结果详细解读与演化分析</a>
+        <a href="#ch05" data-chapter="ch05"><span>05</span>结论与工程建议</a>
+        <a href="#ch06" data-chapter="ch06"><span>06</span>附录：COMSOL 操作要点</a>
+      </nav>
+
+      <a class="btn btn--primary mobile-menu__action" href="#ch01">开始第 1 章</a>
+    </div>
+  </dialog>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title" data-enter>
+      <div class="hero-flux-bg" aria-hidden="true">
+        <img src="images/winding-flux-3d.webp" width="1600" height="1100" alt="">
+      </div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">
+            <span class="kicker-line" aria-hidden="true"></span>
+            COMSOL 多物理场耦合仿真 / 电磁-热
+          </p>
+
+          <div class="hero-signal" aria-label="案例编号 01，仿真模型就绪">
+            <span class="hero-signal__dot" aria-hidden="true"></span>
+            <span>CASE 01</span>
+            <span class="hero-signal__sep" aria-hidden="true"></span>
+            <span>SIMULATION READY</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-title__brand">COMSOL</span>
+            <span class="hero-title__cn">仿真大冒险</span>
           </h1>
 
-          <div class="intro-side">
-            <p class="intro-description">
-              COMSOL Multiphysics 是一款基于有限元方法的多物理场仿真平台。本次以饱和电抗器为对象，完成三维几何建模、线圈输入设置与 50 Hz 磁场求解，观察磁通密度分布，为后续铁芯损耗和温升分析提供依据。
-            </p>
+          <p class="hero-lead hero-reference">
+            <span class="hero-reference__label">REFERENCE / 01</span>
+            <a href="https://doi.org/10.13336/j.1003-6520.hve.20260346" target="_blank" rel="noopener">
+              [1] 唐嘉仪, 安定坤, 刘云鹏, 等. 特高压直流换流阀用阳极饱和电抗器流-热耦合仿真及温升特性[J/OL]. 高电压技术, 1-11[2026-12-01]. https://doi.org/10.13336/j.1003-6520.hve.20260346.
+            </a>
+          </p>
+
+          <dl class="hero-facts" aria-label="案例关键参数">
+            <div>
+              <dt>激励频率</dt>
+              <dd>50 Hz</dd>
+            </div>
+            <div>
+              <dt>电流峰值</dt>
+              <dd>1.5 kA</dd>
+            </div>
+            <div>
+              <dt>线圈匝数</dt>
+              <dd>5 匝</dd>
+            </div>
+            <div>
+              <dt>单芯总热源</dt>
+              <dd>652.73 W</dd>
+            </div>
+          </dl>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#ch01">
+              开始第 1 章
+              <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="link-arrow" href="#ch04">直达结果分析 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
 
-        <dl class="specs" aria-label="仿真基本信息">
-          <div class="spec">
-            <dt>研究对象</dt>
-            <dd>饱和电抗器</dd>
+        <figure class="hero-viewer hero-portrait-card" aria-label="封面作者形象">
+          <div class="hero-portrait-card__body">
+            <div class="hero-portrait-card__avatar">
+              <img src="images/avatar-cutout.webp" width="484" height="495" alt="仿真初级召唤师的封面形象">
+            </div>
+            <strong class="hero-portrait-card__name">Hi~，我是仿真初级召唤师</strong>
           </div>
-          <div class="spec">
-            <dt>仿真平台</dt>
-            <dd>COMSOL Multiphysics</dd>
+        </figure>
+      </div>
+      <p class="hero-scroll" aria-hidden="true">
+        <span>SCROLL</span>
+        <span class="hero-scroll__line"></span>
+        <span>6 SECTIONS / 50 HZ</span>
+      </p>
+    </section>
+
+    <section class="roadmap" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">开始之前</p>
+          <h2 id="roadmap-title">从案例背景到温升结论</h2>
+          <p class="section-intro">
+            按 TXT 的六段结构阅读：背景与任务、几何与材料、物理场、结果、结论、操作附录。
+          </p>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="roadmap-brief">
+            <h3>本教程的任务</h3>
+            <ul class="plain-list">
+              <li>复现论文中的饱和电抗器模型，只考虑绕组与单个铁芯。</li>
+              <li>使用有效 B-H 曲线与材料参数文件。</li>
+              <li>完成 50 Hz 磁场、损耗、固体传热和稳态温度计算。</li>
+              <li>把公式结果与 COMSOL 截图结果分开解释。</li>
+            </ul>
           </div>
-          <div class="spec">
-            <dt>激励频率</dt>
-            <dd>50 Hz</dd>
-          </div>
-          <div class="spec">
-            <dt>关注结果</dt>
-            <dd>磁通密度分布</dd>
-          </div>
-        </dl>
+
+          <ol class="route">
+            <li class="route-step">
+              <span class="route-num">01</span>
+              <div>
+                <h3>建立模型</h3>
+                <p>几何、材料、命名选择。</p>
+              </div>
+            </li>
+            <li class="route-step">
+              <span class="route-num">02</span>
+              <div>
+                <h3>求 50 Hz 磁场</h3>
+                <p>域线圈、频域求解、磁通密度。</p>
+              </div>
+            </li>
+            <li class="route-step">
+              <span class="route-num">03</span>
+              <div>
+                <h3>求稳态温升</h3>
+                <p>损耗、体热源、散热边界、稳态温度。</p>
+              </div>
+            </li>
+            <li class="route-step">
+              <span class="route-num">04</span>
+              <div>
+                <h3>读结果与公式</h3>
+                <p>磁密、损耗、温度、温升推导。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
-    <section class="gallery" aria-label="COMSOL 仿真过程与结果">
-      <div class="container">
-        <article class="sim-entry">
-          <figure class="sim-figure">
-            <div class="sim-print">
-              <img
-                class="sim-image"
-                src="images/01-reactor-model.webp"
-                width="783"
-                height="948"
-                alt="含铁芯、绕组、油箱和套管结构的饱和电抗器三维几何模型，各部件带有编号标注。"
-                fetchpriority="high"
-                decoding="async"
-              >
+    <section class="course" id="course" aria-label="COMSOL 仿真教程正文">
+      <div class="wrap course-layout">
+        <aside class="course-rail" aria-label="章节目录与阅读进度">
+          <div class="course-rail__sticky">
+            <div class="rail-head">
+              <p class="rail-label">教程目录</p>
+              <p class="rail-count">6 章</p>
             </div>
-            <figcaption class="sim-figcaption">
-              <span>Fig. 01</span>
-              <span>三维几何模型</span>
-            </figcaption>
-          </figure>
 
-          <div class="sim-copy">
-            <p class="sim-kicker">01 / Geometry</p>
-            <h2>建立三维模型</h2>
-            <p class="sim-description">
-              在 COMSOL 中建立包含铁芯、绕组、油箱与套管等主要部件的三维几何，保留内部结构，为后续材料赋值、边界设置与网格划分确定完整的计算区域。
-            </p>
-          </div>
-        </article>
-
-        <article class="sim-entry sim-entry--reverse">
-          <figure class="sim-figure">
-            <div class="sim-print">
-              <img
-                class="sim-image"
-                src="images/02-reactor-winding.webp"
-                width="1017"
-                height="668"
-                alt="绕有多个线圈的环形饱和电抗器三维模型，蓝色部分表示铁芯，灰色部分表示绕组。"
-                loading="lazy"
-                decoding="async"
-              >
+            <div class="rail-meter" role="progressbar" aria-label="教程阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="rail-progressbar">
+              <span id="rail-progress-fill"></span>
             </div>
-            <figcaption class="sim-figcaption">
-              <span>Fig. 02</span>
-              <span>铁芯与绕组</span>
-            </figcaption>
-          </figure>
+            <p class="rail-progress-text"><span id="rail-progress-value">0</span>% 已读</p>
 
-          <div class="sim-copy">
-            <p class="sim-kicker">02 / Winding</p>
-            <h2>铁芯与绕组结构</h2>
-            <p class="sim-description">
-              对环形铁芯和绕组进行几何划分，确认线圈的绕制位置与空间布置，为线圈激励、材料参数和网格设置建立基础。
-            </p>
+            <nav class="rail-nav" aria-label="教程章节">
+              <a href="#ch01" data-chapter="ch01"><span>01</span>案例背景与概述</a>
+              <a href="#ch02" data-chapter="ch02"><span>02</span>几何模型与材料定义</a>
+              <a href="#ch03" data-chapter="ch03"><span>03</span>物理场设置与边界条件</a>
+              <a href="#ch04" data-chapter="ch04"><span>04</span>结果详细解读与演化分析</a>
+              <a href="#ch05" data-chapter="ch05"><span>05</span>结论与工程建议</a>
+              <a href="#ch06" data-chapter="ch06"><span>06</span>附录：COMSOL 操作要点</a>
+            </nav>
+
+            <p class="rail-source">依据《铁芯与绕组温升计算_1.5kA_50Hz.docx》与项目 COMSOL 截图整理。</p>
           </div>
-        </article>
+        </aside>
 
-        <article class="sim-entry">
-          <figure class="sim-figure">
-            <div class="sim-print">
-              <img
-                class="sim-image"
-                src="images/03-coil-input.webp"
-                width="672"
-                height="400"
-                alt="COMSOL 中的线圈局部几何图，一段环形区域被蓝色高亮，并带有红色箭头标记。"
-                loading="lazy"
-                decoding="async"
-              >
+        <div class="course-content">
+          <div class="course-topline">
+            <span>课程正文</span>
+            <span>6 个内容模块</span>
+          </div>
+
+          <article class="chapter" id="ch01" aria-labelledby="ch01-title">
+            <header class="chapter-head">
+              <p class="chapter-meta"><span class="chapter-number">01</span><span>背景</span></p>
+              <h2 id="ch01-title">案例背景与概述</h2>
+            </header>
+
+            <div class="chapter-body">
+              <p class="lede">
+                本案例以《特高压直流换流阀用阳极饱和电抗器流-热耦合仿真及温升特性》为背景，对饱和电抗器做等效处理，只考虑单个铁芯和 5 匝绕组。
+              </p>
+
+              <h3>工作条件</h3>
+              <div class="setting-card setting-card--compact">
+                <div class="setting-card__head">
+                  <p class="setting-card__title">Working Conditions</p>
+                  <span class="setting-card__meta">CASE 01</span>
+                </div>
+                <dl class="setting-list">
+                  <div><dt>频率</dt><dd>50 Hz</dd></div>
+                  <div><dt>绕组电流峰值</dt><dd>1.5 kA</dd></div>
+                  <div><dt>匝数</dt><dd>5</dd></div>
+                  <div><dt>环境温度</dt><dd>25 ℃</dd></div>
+                </dl>
+              </div>
+
+              <h3>本教程的任务</h3>
+              <ul class="plain-list">
+                <li>对论文中的几何模型作等效处理，只保留绕组与单个铁芯。</li>
+                <li>使用铁芯的有效 B-H 曲线（有效B-H曲线.txt）。</li>
+                <li>按材料参数.txt 设置铁芯和铝绕组，空气使用材料库 Air。</li>
+                <li>完成 50 Hz 磁场、损耗、固体传热和稳态温度计算。</li>
+                <li>查看磁通密度与三维温度结果。</li>
+              </ul>
+
+              <h3>总体路线</h3>
+              <div class="tree-card" aria-label="教程总体路线">
+                <div class="tree-row"><span>01 / 几何</span><span>铁芯 + 绕组 + 空气域</span></div>
+                <div class="tree-row tree-row--indent"><span>02 / 材料</span><span>铁芯 / 铝绕组 / 空气</span></div>
+                <div class="tree-row"><span>03 / 磁场</span><span>Magnetic Fields，50 Hz</span></div>
+                <div class="tree-row tree-row--indent"><span>04 / 热源</span><span>Q_core / Q_coil</span></div>
+                <div class="tree-row"><span>05 / 传热</span><span>Heat Transfer in Solids，稳态</span></div>
+                <div class="tree-row tree-row--indent"><span>06 / 结果</span><span>温度场与温升公式</span></div>
+              </div>
             </div>
-            <figcaption class="sim-figcaption">
-              <span>Fig. 03</span>
-              <span>线圈与输入</span>
-            </figcaption>
-          </figure>
+          </article>
 
-          <div class="sim-copy">
-            <p class="sim-kicker">03 / Input</p>
-            <h2>线圈与激励设置</h2>
-            <p class="sim-description">
-              在局部几何中选取线圈区域并检查边界关系，设置相应的输入条件，使模型能够在指定频率下求解电磁场响应。
-            </p>
-          </div>
-        </article>
+          <article class="chapter" id="ch02" aria-labelledby="ch02-title">
+            <header class="chapter-head">
+              <p class="chapter-meta"><span class="chapter-number">02</span><span>几何 / 材料</span></p>
+              <h2 id="ch02-title">几何模型与材料定义</h2>
+            </header>
 
-        <article class="sim-entry sim-entry--reverse">
-          <figure class="sim-figure">
-            <div class="sim-print">
-              <img
-                class="sim-image"
-                src="images/04-flux-density.webp"
-                width="1250"
-                height="760"
-                alt="COMSOL 在 50 Hz 下计算的磁通密度模分布图，铁芯与绕组区域呈不均匀的颜色分布，并叠加磁通密度箭头。"
-                loading="lazy"
-                decoding="async"
-              >
+            <div class="chapter-body">
+              <h3>2.1 几何模型</h3>
+              <p>几何路线二选一：</p>
+              <ul class="plain-list">
+                <li>有原始几何：导入 .step 文件，或用 Linking to SolidWorks 链接到 COMSOL。</li>
+                <li>没有原始几何：用 AI agent / text to cad 生成 .step 后导入；也可按练习几何参数建模。</li>
+              </ul>
+
+              <figure class="shot shot--wide">
+                <a class="shot-link" href="images/agent-geometry.webp" target="_blank" rel="noopener" data-lightbox data-lightbox-label="Agent 搭建的几何模型示意图">
+                  <span class="shot-top"><span>图 1 / 几何</span><span>点击放大</span></span>
+                  <h3>Agent 搭建的几何模型</h3>
+                  <span class="shot-media">
+                    <img src="images/agent-geometry.webp" width="1600" height="747" alt="Agent 搭建的饱和电抗器几何模型前视与俯视图，包含九个铁芯和线圈环。">
+                  </span>
+                </a>
+              </figure>
+
+              <p>几何中保留三个区域：</p>
+              <ul class="plain-list">
+                <li>铁芯域；</li>
+                <li>绕组域（作为域线圈使用的实体区域）；</li>
+                <li>足够大的空气域。</li>
+              </ul>
+
+              <div class="shot-grid">
+                <figure class="shot">
+                  <a class="shot-link" href="images/material-select-coil.webp" target="_blank" rel="noopener" data-lightbox data-lightbox-label="材料设置：选中绕组铝">
+                    <span class="shot-top"><span>图 2 / 材料</span><span>点击放大</span></span>
+                    <h3>材料设置：选中绕组铝</h3>
+                    <span class="shot-media">
+                      <img src="images/material-select-coil.webp" width="1200" height="825" alt="COMSOL 材料设置中选中绕组区域的截图。">
+                    </span>
+                  </a>
+                </figure>
+                <figure class="shot">
+                  <a class="shot-link" href="images/material-select-core.webp" target="_blank" rel="noopener" data-lightbox data-lightbox-label="材料设置：选中铁芯">
+                    <span class="shot-top"><span>图 3 / 材料</span><span>点击放大</span></span>
+                    <h3>材料设置：选中铁芯</h3>
+                    <span class="shot-media">
+                      <img src="images/material-select-core.webp" width="1200" height="825" alt="COMSOL 材料设置中选中铁芯区域的截图。">
+                    </span>
+                  </a>
+                </figure>
+              </div>
+
+              <p>创建以下命名选择：</p>
+              <ul class="plain-list">
+                <li><span class="inline-code">sel_core</span>：铁芯域；</li>
+                <li><span class="inline-code">sel_coil</span>：绕组域；</li>
+                <li><span class="inline-code">sel_air</span>：空气域；</li>
+                <li><span class="inline-code">sel_cooling</span>：铁芯和绕组的所有外表面。</li>
+              </ul>
+
+              <h4>几何参考值</h4>
+              <div class="table-wrap" role="region" aria-label="几何参考值表" tabindex="0">
+                <table class="data-table">
+                  <thead>
+                    <tr><th scope="col">部件</th><th scope="col">体积</th><th scope="col">质量</th><th scope="col">外表面积</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>铁芯</td><td>3.8187×10⁻⁴ m³</td><td>2.998 kg</td><td>0.0447 m²</td></tr>
+                    <tr><td>绕组</td><td>9.2433×10⁻⁴ m³</td><td>2.495 kg</td><td>0.157 m²</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4>练习几何主要尺寸</h4>
+              <div class="table-wrap" role="region" aria-label="练习几何尺寸表" tabindex="0">
+                <table class="data-table">
+                  <thead>
+                    <tr><th scope="col">对象</th><th scope="col">尺寸</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>铁芯外框</td><td>宽 120 mm · 深 40 mm · 高 140 mm</td></tr>
+                    <tr><td>铁芯窗口</td><td>宽 58 mm · 高 80 mm，沿厚度方向贯穿</td></tr>
+                    <tr><td>绕组</td><td>内半径 27 mm · 外半径 41 mm · 高 74 mm</td></tr>
+                    <tr><td>空气域</td><td>宽 240 mm · 深 180 mm · 高 200 mm</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>建模时用 Block 做铁芯外框和窗口的 Difference；用两个 Cylinder 做线圈的 Difference；最后建空气域，Form Union 后得到 Core、Coil、Air 三个域。</p>
+
+              <h3>2.2 材料属性</h3>
+              <p>铁芯热物性来自材料参数.txt，磁本构来自有效B-H曲线.txt。</p>
+
+              <div class="table-wrap" role="region" aria-label="材料参数表" tabindex="0">
+                <table class="data-table">
+                  <thead>
+                    <tr><th scope="col">材料</th><th scope="col">关键设置</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>铁芯</td>
+                      <td>GT-100 等效叠片；磁本构：有效B-H曲线.txt（H→B）；电导率 0 S/m；导热 44.5 W/(m·K)；密度 7850 kg/m³；比热 475 J/(kg·K)；热容 C = 1424.1 J/K</td>
+                    </tr>
+                    <tr>
+                      <td>铝绕组</td>
+                      <td>电导率 3.774×10⁷ S/m；导热 237 W/(m·K)；密度 2700 kg/m³；比热 900 J/(kg·K)；热容 C = 2245.5 J/K</td>
+                    </tr>
+                    <tr>
+                      <td>空气</td>
+                      <td>Air；只参与磁场计算，不参与固体传热</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4>B-H 数据说明</h4>
+              <ul class="plain-list">
+                <li>有效B-H曲线.txt 为两列：H [A/m]、B [T]；</li>
+                <li>共 16 个数据点，B 从 0 覆盖到约 5.2455 T；</li>
+                <li>在 COMSOL 中用 Interpolation 读取：H 为自变量，B 为函数值，作为铁芯的 B-H 磁本构；</li>
+                <li>不再使用线性相对磁导率 1000 作为正式输入。</li>
+              </ul>
+
+              <h4>设置理由</h4>
+              <ul class="plain-list">
+                <li>铁芯损耗按 Steinmetz 公式单独计算，因此把铁芯电导率设为 0，避免涡流损耗与 Steinmetz 损耗重复计入。</li>
+                <li>有效 B-H 曲线已经给出，应直接使用曲线体现铁芯饱和；线性 μr 只能用于临时跑通流程。</li>
+                <li>传热需要密度、比热和导热系数；磁场需要 B-H 关系，两类参数不能只填一半。</li>
+              </ul>
             </div>
-            <figcaption class="sim-figcaption">
-              <span>Fig. 04</span>
-              <span>磁通密度 / 50 Hz</span>
-            </figcaption>
-          </figure>
+          </article>
 
-          <div class="sim-copy">
-            <p class="sim-kicker">04 / Magnetic field</p>
-            <h2>磁通密度分布</h2>
-            <p class="sim-description">
-              在 50 Hz 激励下，铁芯与绕组区域呈现非均匀的磁通密度分布。该结果可用于后续铁损计算，并为进一步的铁芯温升分析提供依据。
-            </p>
-          </div>
-        </article>
+          <article class="chapter" id="ch03" aria-labelledby="ch03-title">
+            <header class="chapter-head">
+              <p class="chapter-meta"><span class="chapter-number">03</span><span>物理场</span></p>
+              <h2 id="ch03-title">物理场设置与边界条件</h2>
+            </header>
+
+            <div class="chapter-body">
+              <figure class="shot shot--document">
+                <a class="shot-link" href="images/physics-settings.webp" target="_blank" rel="noopener" data-lightbox data-lightbox-label="磁场与固体传热物理场设置">
+                  <span class="shot-top"><span>图 4 / 模型树</span><span>点击放大</span></span>
+                  <h3>磁场与固体传热物理场设置</h3>
+                  <span class="shot-media">
+                    <img src="images/physics-settings.webp" width="1600" height="1488" alt="COMSOL 模型树中的磁场与固体传热节点截图。">
+                  </span>
+                </a>
+              </figure>
+
+              <h3>3.1 电磁场分析</h3>
+              <p>采用三维频域磁场，对绕组施加 50 Hz、峰值 1.5 kA 的电流激励。</p>
+
+              <div class="setting-card">
+                <div class="setting-card__head">
+                  <p class="setting-card__title">Magnetic Field Settings</p>
+                  <span class="setting-card__meta">3D / 50 Hz</span>
+                </div>
+                <dl class="setting-list">
+                  <div><dt>研究类型</dt><dd>3D / Frequency Domain</dd></div>
+                  <div><dt>频率</dt><dd>50 Hz（f0）</dd></div>
+                  <div><dt>物理场</dt><dd>Magnetic Fields (mf)</dd></div>
+                  <div><dt>铁芯磁本构</dt><dd>有效B-H曲线.txt（H→B）</dd></div>
+                  <div><dt>线圈</dt><dd>Domain Coil / sel_coil</dd></div>
+                  <div><dt>匝数</dt><dd>5</dd></div>
+                  <div><dt>激励</dt><dd>电流峰值 1.5 kA</dd></div>
+                  <div><dt>导线电导率</dt><dd>3.774×10⁷ S/m</dd></div>
+                  <div><dt>导线截面积</dt><dd>2.072×10⁻⁴ m²</dd></div>
+                  <div><dt>每匝长度</dt><dd>0.8922 m</dd></div>
+                  <div><dt>高频有效损耗</dt><dd>关闭</dd></div>
+                  <div><dt>外边界 / 网格</dt><dd>Magnetic Insulation / Normal</dd></div>
+                </dl>
+              </div>
+
+              <div class="tree-card" aria-label="磁场模型树示意">
+                <div class="tree-row"><span>Study 1</span><span>Frequency Domain</span></div>
+                <div class="tree-row tree-row--indent"><span>Step 1 / Frequency Domain</span><b>f0 = 50 Hz</b></div>
+                <div class="tree-row"><span>Physics</span><span>Magnetic Fields (mf)</span></div>
+                <div class="tree-row tree-row--indent"><span>Coil / Domain Coil</span><span>sel_coil</span></div>
+              </div>
+
+              <h4>设置理由</h4>
+              <ul class="plain-list">
+                <li>50 Hz 正弦稳态用 Frequency Domain，不需要时间步进；求解后直接用 mf.normB 查看磁通密度幅值。</li>
+                <li>Domain Coil 把多匝绕组等效成一块导体区域，用匝数、导线截面积和每匝长度描述磁动势与电阻，避免逐根建模。</li>
+                <li>空气域为磁通提供闭合路径；外边界用 Magnetic Insulation 表示磁通不穿出计算域。空气盒太小会挤压磁场，太大则增加计算量。</li>
+                <li>先使用 Normal 网格把流程跑通，再根据磁密和温度梯度决定是否局部细化。</li>
+              </ul>
+              <p>求解后查看磁通密度 mf.normB，并用 Volume Average 在 sel_core 上读取铁芯平均磁密。手册参考值约为 2.01 T。</p>
+
+              <h3>3.2 热场分析</h3>
+              <p>传热只计算铁芯和绕组两个固体域，空气域不参与固体传热。</p>
+
+              <div class="setting-card">
+                <div class="setting-card__head">
+                  <p class="setting-card__title">Heat Transfer Settings</p>
+                  <span class="setting-card__meta">Stationary</span>
+                </div>
+                <dl class="setting-list">
+                  <div><dt>物理场</dt><dd>Heat Transfer in Solids (ht)</dd></div>
+                  <div><dt>传热域</dt><dd>sel_core / sel_coil</dd></div>
+                  <div><dt>初始温度</dt><dd>25 ℃（T_amb）</dd></div>
+                  <div><dt>铁芯热源</dt><dd>Q0 = 2.857×10⁴ W/m³</dd></div>
+                  <div><dt>绕组热源</dt><dd>Q0 = 6.944×10⁵ W/m³</dd></div>
+                  <div><dt>外表面散热</dt><dd>h = 13.4 W/(m²·K) / 25 ℃</dd></div>
+                  <div><dt>可选散热</dt><dd>h_conv 8 + 辐射 ε 0.9</dd></div>
+                  <div><dt>求解</dt><dd>Stationary</dd></div>
+                </dl>
+              </div>
+
+              <h4>设置理由</h4>
+              <ul class="plain-list">
+                <li>本案例只关心铁芯和绕组的固体导热与外表面对环境散热，空气域只用于磁场，不参与固体传热。</li>
+                <li>h_eff = 13.4 W/(m²·K) 是对流 8 与线性化辐射 5.4 的合并值；如果改用表面辐射，则对流取 8，辐射按发射率 0.9 计算。</li>
+                <li>损耗产生在体积内，所以使用体热源 Q；Q = P / V。如果几何体积改变，应重新用 P / V_current 换算，不能直接照抄 Q。</li>
+                <li>COMSOL 输入的是电流峰值；计算铜损必须用有效值，两者不能混用。</li>
+              </ul>
+              <p>求解后查看温度 T 云图，并分别对 sel_coil、sel_core 使用 Volume Maximum 读取最高温度。</p>
+            </div>
+          </article>
+
+          <article class="chapter chapter--results" id="ch04" aria-labelledby="ch04-title">
+            <header class="chapter-head">
+              <p class="chapter-meta"><span class="chapter-number">04</span><span>结果</span></p>
+              <h2 id="ch04-title">结果详细解读与演化分析</h2>
+            </header>
+
+            <div class="chapter-body">
+              <h3>4.1 电磁结果与损耗</h3>
+              <p>求解 50 Hz 磁场后，先看磁通密度和平均磁密：</p>
+              <ul class="plain-list">
+                <li>磁通密度云图：查看铁芯、绕组和空气域的场分布；</li>
+                <li>铁芯平均磁密：用 Volume Average 读取，参考值约 2.01 T；</li>
+                <li>绕组区域：结合线圈方向和电流峰值检查磁场分布是否合理。</li>
+              </ul>
+
+              <figure class="shot">
+                <a class="shot-link" href="images/winding-flux-3d.webp" target="_blank" rel="noopener" data-lightbox data-lightbox-label="绕组磁通密度 3D 示意图">
+                  <span class="shot-top"><span>图 5 / 磁通密度</span><span>点击放大</span></span>
+                  <h3>绕组磁通密度 3D 示意图</h3>
+                  <span class="shot-media">
+                    <img src="images/winding-flux-3d.webp" width="1600" height="1100" alt="COMSOL 三维绕组磁通密度模示意图。" loading="lazy">
+                  </span>
+                </a>
+              </figure>
+
+              <div class="shot-grid">
+                <figure class="shot">
+                  <a class="shot-link" href="images/winding-flux-slice.webp" target="_blank" rel="noopener" data-lightbox data-lightbox-label="绕组上的磁通密度模">
+                    <span class="shot-top"><span>图 6 / 磁通密度</span><span>点击放大</span></span>
+                    <h3>绕组上的磁通密度模</h3>
+                    <span class="shot-media">
+                      <img src="images/winding-flux-slice.webp" width="1600" height="1100" alt="COMSOL 二维截面图中的绕组区域磁通密度模。" loading="lazy">
+                    </span>
+                  </a>
+                </figure>
+                <figure class="shot">
+                  <a class="shot-link" href="images/core-winding-flux.webp" target="_blank" rel="noopener" data-lightbox data-lightbox-label="绕组与铁芯的磁通密度模">
+                    <span class="shot-top"><span>图 7 / 磁通密度</span><span>点击放大</span></span>
+                    <h3>绕组与铁芯的磁通密度模</h3>
+                    <span class="shot-media">
+                      <img src="images/core-winding-flux.webp" width="1600" height="1100" alt="COMSOL 中绕组与铁芯的磁通密度模分布。" loading="lazy">
+                    </span>
+                  </a>
+                </figure>
+              </div>
+
+              <div class="table-wrap" role="region" aria-label="损耗汇总表" tabindex="0">
+                <table class="data-table">
+                  <thead>
+                    <tr><th scope="col">部件</th><th scope="col">体热源密度 Q</th><th scope="col">总损耗 P</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>铁芯</td><td>2.857×10⁴ W/m³</td><td>10.91 W</td></tr>
+                    <tr><td>绕组</td><td>6.944×10⁵ W/m³</td><td>641.82 W</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>单芯总热源约 652.73 W。绕组损耗远大于铁芯损耗，是温升的主要来源。</p>
+
+              <h3>4.2 稳态温度结果</h3>
+              <p>用集总参数公式计算，自然对流 + 辐射条件下，铁芯表面温度约 43.2 ℃，绕组表面温度约 330.1 ℃。H 级绝缘限值为 180 ℃。</p>
+
+              <div class="results-stage">
+                <div class="results-stage__head">
+                  <p>稳态温度 / 公式与截图</p>
+                  <span>H 级限值 180 ℃</span>
+                </div>
+                <table class="result-matrix">
+                  <caption class="visually-hidden">手册公式与 COMSOL 温度截图对照</caption>
+                  <thead>
+                    <tr>
+                      <td></td>
+                      <th scope="col">手册公式 <small>集总参数</small></th>
+                      <th scope="col">COMSOL <small>截图色标</small></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">绕组</th><td><strong>330.1<span>℃</span></strong></td><td><strong>227–228<span>℃</span></strong></td></tr>
+                    <tr><th scope="row">铁芯</th><td><strong>43.2<span>℃</span></strong></td><td><strong>37.9<span>℃</span></strong></td></tr>
+                  </tbody>
+                </table>
+                <div class="result-reading">
+                  <p><strong>结论方向一致：</strong>绕组仍是热点，自然对流下超过 H 级 180 ℃；铁芯仍在安全范围。两组结果口径不同，不能直接相减。</p>
+                </div>
+              </div>
+
+              <p>强迫风冷时绕组约 159.5 ℃，只是勉强低于 180 ℃；水冷时约 26.1 ℃，温度显著降低。</p>
+
+              <div class="shot-grid">
+                <figure class="shot">
+                  <a class="shot-link" href="images/winding-temperature.webp" target="_blank" rel="noopener" data-lightbox data-lightbox-label="绕组温度场">
+                    <span class="shot-top"><span>图 8 / 温度场</span><span>点击放大</span></span>
+                    <h3>绕组温度场</h3>
+                    <span class="shot-media">
+                      <img src="images/winding-temperature.webp" width="1600" height="1100" alt="COMSOL 三维绕组温度场截图。" loading="lazy">
+                    </span>
+                  </a>
+                </figure>
+                <figure class="shot">
+                  <a class="shot-link" href="images/core-temperature.webp" target="_blank" rel="noopener" data-lightbox data-lightbox-label="铁芯温度场">
+                    <span class="shot-top"><span>图 9 / 温度场</span><span>点击放大</span></span>
+                    <h3>铁芯温度场</h3>
+                    <span class="shot-media">
+                      <img src="images/core-temperature.webp" width="1600" height="1100" alt="COMSOL 三维铁芯温度场截图。" loading="lazy">
+                    </span>
+                  </a>
+                </figure>
+              </div>
+
+              <h3>4.3 热源与温升公式</h3>
+
+              <h4>4.3.1 绕组损耗</h4>
+              <p>绕组电阻 R = ρNL / a = (1/σ)NL / a。代入 ρ = 2.649×10⁻⁸ Ω·m、N = 5、L = 0.8922 m、a = 2.072×10⁻⁴ m²。</p>
+              <div class="formula">
+                <p><span>R = 2.649×10⁻⁸ × 5 × 0.8922 / 2.072×10⁻⁴</span><span>5.705×10⁻⁴ Ω</span></p>
+                <p><span>I_rms = I_peak / √2 = 1500 / √2</span><span>1060.7 A</span></p>
+                <p><span>P_coil = I_rms²R</span><span>641.82 W</span></p>
+              </div>
+
+              <h4>4.3.2 铁芯损耗</h4>
+              <p>Steinmetz 损耗密度 Q_core = k_h (f / 1 Hz)^α (B / 1 T)^β，取 k_h = 20、f = 50 Hz、α = 1.5、β = 2、B = 2.01 T。</p>
+              <div class="formula">
+                <p><span>Q_core = 20 × 50^1.5 × 2.01²</span><span>2.857×10⁴ W/m³</span></p>
+                <p><span>P_core = Q_core × V_core</span><span>10.91 W</span></p>
+                <p><span>P_total = P_core + P_coil</span><span>652.73 W</span></p>
+              </div>
+
+              <h4>4.3.3 稳态温升</h4>
+              <p>把铁芯或绕组看成等温体，稳态时内部热源等于外表面散热量：</p>
+              <div class="formula">
+                <p><span>P = h_eff A (T_surface − T_amb)</span><span>ΔT = P / (h_eff A)</span></p>
+                <p><span>铁芯：13.4 × 0.0447 = 0.599 W/K</span><span>ΔT ≈ 18.2 K → 43.2 ℃</span></p>
+                <p><span>绕组：13.4 × 0.157 = 2.104 W/K</span><span>ΔT ≈ 305.1 K → 330.1 ℃</span></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="chapter" id="ch05" aria-labelledby="ch05-title">
+            <header class="chapter-head">
+              <p class="chapter-meta"><span class="chapter-number">05</span><span>结论</span></p>
+              <h2 id="ch05-title">结论与工程建议</h2>
+            </header>
+
+            <div class="chapter-body">
+              <ol class="steps">
+                <li>
+                  <div>
+                    <h3>绕组是温升热点</h3>
+                    <p>绕组损耗约 641.82 W，占总损耗的绝大部分；自然对流和辐射条件下，绕组温度约 330.1 ℃，远超 H 级绝缘的 180 ℃ 限值。</p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>自然对流散热不足</h3>
+                    <p>铁芯温度约 43.2 ℃，仍在安全范围；绕组表面积有限，仅靠自然对流无法满足要求。</p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>强迫风冷余量很小</h3>
+                    <p>强迫风冷时绕组约 159.5 ℃，距离 180 ℃ 只有约 20 ℃ 余量；如果考虑铝电阻随温度升高、铜损继续增加，这个余量可能不够。</p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>需要更可靠的冷却或降损方案</h3>
+                    <p>水冷结果约 26.1 ℃，说明冷却方式对温升影响很大。工程上可考虑水冷、油冷、增大散热面积、降低电流密度或优化绕组结构。</p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>仿真结果要带着假设使用</h3>
+                    <p>本教程的温升公式来自集总参数假设：部件等温、固定 h_eff、忽略部件间热耦合。COMSOL 截图来自另一套三维模型，不能与公式结果直接合并。有效 B-H 曲线已经给出；正式设计仍需核对曲线测量条件、叠压系数，并补充网格无关性检查和实验验证。</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="chapter" id="ch06" aria-labelledby="ch06-title">
+            <header class="chapter-head">
+              <p class="chapter-meta"><span class="chapter-number">06</span><span>附录</span></p>
+              <h2 id="ch06-title">附录：COMSOL 操作要点</h2>
+            </header>
+
+            <div class="chapter-body">
+              <ol class="steps">
+                <li>
+                  <div>
+                    <h3>模型向导</h3>
+                    <p>选择 3D、Frequency Domain，添加 Magnetic Fields (mf)；传热稍后再添加 Heat Transfer in Solids (ht)。</p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>几何</h3>
+                    <p>导入 .step / SolidWorks 原始几何，或按练习几何参数建模；保留铁芯、绕组、空气域，设置为 Form Union；建立 sel_core、sel_coil、sel_air、sel_cooling。</p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>材料</h3>
+                    <p>铁芯：GT-100 等效材料，导入有效B-H曲线.txt，设置导热、密度、比热；绕组：铝，设置电导率、导热、密度、比热；空气：Air，只参与磁场。</p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>电磁场</h3>
+                    <p>添加 Domain Coil，选择 sel_coil，设置 5 匝、峰值 1.5 kA、导线电导率 3.774×10⁷ S/m、截面积 2.072×10⁻⁴ m²、每匝长度 0.8922 m；关闭高频有效损耗。外边界保留 Magnetic Insulation；使用 Normal 网格求解 50 Hz 频域磁场。</p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>损耗与热源</h3>
+                    <p>用 Volume Average 读取铁芯平均磁密；按 I²R 计算绕组损耗，按 Steinmetz 公式计算铁芯损耗；用 Q = P / V 换算体热源密度。</p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>传热</h3>
+                    <p>添加 Heat Transfer in Solids，只选择 sel_core 和 sel_coil；初始温度 25 ℃；分别添加铁芯、绕组体热源；外表面设置 Convective Heat Flux，h_eff = 13.4 W/(m²·K)，外部温度 25 ℃；也可改用对流 + 表面辐射。</p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>求解与后处理</h3>
+                    <p>新建 Stationary 研究，只保留传热物理场；查看 T 云图，用 Volume Maximum 分别读取绕组和铁芯最高温度；记录所用几何、材料、网格和边界条件。</p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>结果检查</h3>
+                    <p>核对总热源与表面散热量是否平衡；检查网格粗细对最高温度的影响；明确公式结果与 COMSOL 截图结果的模型差异。</p>
+                  </div>
+                </li>
+              </ol>
+
+              <aside class="callout callout--note">
+                <p class="callout__label">使用边界</p>
+                <p>本教程用于理解仿真流程和温升数量级，不替代原始模型复现、绝缘设计或工程验收。</p>
+              </aside>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="finish" aria-labelledby="finish-title">
+      <div class="wrap finish-grid">
+        <div>
+          <p class="eyebrow">结束</p>
+          <h2 id="finish-title">完成</h2>
+          <p class="finish-copy">六个内容模块已完成。需要复查时，从第 1 章重新开始。</p>
+        </div>
+        <div class="finish-links">
+          <a class="btn btn--primary finish-cta" href="#ch01">
+            回到第 1 章
+            <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="link-arrow" href="#roadmap">重看流程 <span aria-hidden="true">↗</span></a>
+          <p class="finish-note">参考文档：《铁芯与绕组温升计算_1.5kA_50Hz.docx》<br>数据：有效B-H曲线.txt / 材料参数.txt<br>截图：项目提供的 COMSOL 结果记录</p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© 2026 韩小梵 · COMSOL 仿真记录</p>
-      <p class="footer-meta">Saturable reactor / Magnetic field</p>
-      <a class="back-top" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+    <div class="wrap footer-top">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true"><img src="images/avatar-cutout.webp" width="484" height="495" alt=""></span>
+        <div>
+          <p class="footer-name">仿真初级召唤师</p>
+          <p class="footer-note">COMSOL 仿真手册</p>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="#roadmap">建模流程</a>
+        <a href="#ch01">章节步骤</a>
+        <a href="#ch04">结果分析</a>
+        <a href="#top">回到顶部</a>
+      </nav>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© <span id="year">2026</span> 仿真初级召唤师</p>
+      <p>教程依据项目计算文档与 COMSOL 截图整理。</p>
     </div>
   </footer>
+
+  <dialog class="image-dialog" id="image-dialog" aria-labelledby="image-dialog-title">
+    <div class="image-dialog__bar">
+      <p id="image-dialog-title">查看仿真截图</p>
+      <button class="image-dialog__close" id="image-dialog-close" type="button">关闭</button>
+    </div>
+    <div class="image-dialog__media">
+      <img id="image-dialog-image" src="images/hero-flux.webp" width="1600" height="1100" alt="COMSOL 仿真结果截图">
+    </div>
+  </dialog>
+
+  <script src="js/script.js" defer></script>
 </body>
 </html>
