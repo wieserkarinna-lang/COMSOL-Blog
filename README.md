@@ -5,7 +5,7 @@
 面向第一次使用 COMSOL 的读者，以饱和电抗器为例，按步骤完成「几何 → 50 Hz 磁场 → 热源 → 传热 → 稳态温度」的流程。封面为暗色图像组合，正文采用 Mintlify 风格的明亮文档视觉：左侧目录、右侧圆角内容卡和蓝色强调。
 
 页面作者：仿真初级召唤师
-项目目录：`my-first-site/`
+项目目录：仓库根目录（即 `my-first-site/`）
 
 ## 页面内容
 
@@ -84,3 +84,13 @@ python -m http.server 8000
 ## 部署
 
 纯静态页面，可直接部署到 GitHub Pages、Vercel、Netlify 或任意静态托管服务。无需构建步骤。
+
+### GitHub Pages
+
+1. 在 GitHub 新建一个**公开**仓库（不要勾选初始化 README、`.gitignore` 或 License）。
+2. 将本目录作为仓库根目录推送到 `main` 分支。
+3. 打开仓库 **Settings → Pages**，Source 选择 **Deploy from a branch**。
+4. Branch 选择 `main`，目录选择 `/ (root)`，保存。
+5. 约 1 分钟后访问 `https://<用户名>.github.io/<仓库名>/`。
+
+仓库已包含 `.nojekyll`，静态资源和中文路径无需额外构建。
