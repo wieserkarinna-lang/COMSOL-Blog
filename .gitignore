@@ -1,0 +1,7 @@
+# Local design-tool logs and browser profiles
+.taste-skill/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
