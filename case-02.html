@@ -96,11 +96,7 @@
         <a href="#ch02" data-chapter="ch02"><span>02</span>几何与全局参数</a>
         <a href="#ch03" data-chapter="ch03"><span>03</span>物理场、释放与边界</a>
         <a href="#ch04" data-chapter="ch04"><span>04</span>结果、动画与公式</a>
-<<<<<<< HEAD
         <a href="#ch05" data-chapter="ch05"><span>05</span>结论</a>
-=======
-        <a href="#ch05" data-chapter="ch05"><span>05</span>结论与适用边界</a>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
         <a href="#ch06" data-chapter="ch06"><span>06</span>附录：COMSOL 操作要点</a>
       </nav>
 
@@ -132,18 +128,6 @@
             <span class="hero-title__cn">放一场粒子烟花</span>
           </h1>
 
-<<<<<<< HEAD
-=======
-          <p class="hero-lead">
-            250 个粒子，6 秒，一场球形的烟花。没有火药，没有燃烧，只有轨迹。
-          </p>
-
-          <p class="hero-lead hero-reference hero-reference--source">
-            <span class="hero-reference__label">SOURCE / 自建案例与操作手册</span>
-            根据自建《COMSOL 烟花粒子追踪动态仿真操作手册》整理。
-          </p>
-
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
           <dl class="hero-facts" aria-label="案例关键参数">
             <div>
               <dt>维度</dt>
@@ -172,11 +156,6 @@
             </a>
             <a class="link-arrow" href="#ch01">阅读仿真步骤 <span aria-hidden="true">↗</span></a>
           </div>
-<<<<<<< HEAD
-=======
-
-          <p class="hero-byline">by 仿真初级召唤师</p>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
         </div>
 
         <figure class="hero-viewer fireworks-viewer" id="result-video" aria-label="烟花粒子轨迹结果动画">
@@ -204,12 +183,6 @@
             <span>35 M/S</span>
             <span>0–30 S</span>
           </div>
-<<<<<<< HEAD
-=======
-          <figcaption class="fireworks-viewer__note">
-            颜色仅用于区分粒子，不代表温度、亮度或真实焰色；动画文件为 0–30 s 展示导出。
-          </figcaption>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
         </figure>
       </div>
       <p class="hero-scroll" aria-hidden="true">
@@ -224,12 +197,6 @@
         <div class="section-head">
           <p class="eyebrow">开始之前</p>
           <h2 id="roadmap-title">从一颗粒子到一场烟花</h2>
-<<<<<<< HEAD
-=======
-          <p class="section-intro">
-            任务：来自 COMSOL 的浪漫。用最少的物理，把 250 个粒子变成一场球形烟花。
-          </p>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
         </div>
 
         <div class="roadmap-grid">
@@ -239,14 +206,8 @@
               <li>在三维球域中心释放 250 个粒子。</li>
               <li>用各向同性速度分布铺开成球形壳层。</li>
               <li>加入可选重力，比较整团轨迹的下坠。</li>
-<<<<<<< HEAD
               <li>导出粒子轨迹动画。</li>
             </ul>
-=======
-              <li>导出粒子轨迹动画，并读懂每个设置的作用。</li>
-            </ul>
-            <p class="roadmap-quote">“来自 COMSOL 的浪漫”</p>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
           </div>
 
           <ol class="route">
@@ -302,17 +263,9 @@
               <a href="#ch02" data-chapter="ch02"><span>02</span>几何与全局参数</a>
               <a href="#ch03" data-chapter="ch03"><span>03</span>物理场、释放与边界</a>
               <a href="#ch04" data-chapter="ch04"><span>04</span>结果、动画与公式</a>
-<<<<<<< HEAD
               <a href="#ch05" data-chapter="ch05"><span>05</span>结论</a>
               <a href="#ch06" data-chapter="ch06"><span>06</span>附录：COMSOL 操作要点</a>
             </nav>
-=======
-              <a href="#ch05" data-chapter="ch05"><span>05</span>结论与适用边界</a>
-              <a href="#ch06" data-chapter="ch06"><span>06</span>附录：COMSOL 操作要点</a>
-            </nav>
-
-            <p class="rail-source">依据自建《COMSOL 烟花粒子追踪动态仿真操作手册》与结果动画整理。</p>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
           </div>
         </aside>
 
@@ -329,13 +282,6 @@
             </header>
 
             <div class="chapter-body">
-<<<<<<< HEAD
-=======
-              <p class="lede">
-                这不是一场真实的烟花。没有火药、燃烧和发光，只有 250 个粒子从原点出发，在 6 秒内铺开成球形壳层。
-              </p>
-
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
               <h3>工作条件</h3>
               <div class="setting-card setting-card--compact">
                 <div class="setting-card__head">
@@ -350,32 +296,6 @@
                 </dl>
               </div>
 
-<<<<<<< HEAD
-=======
-              <h3>本模型模拟什么</h3>
-              <ul class="plain-list">
-                <li>烟花爆开后，火星粒子从中心瞬时向三维空间各向同性喷射；</li>
-                <li>粒子在给定初速度和可选重力下的拉格朗日轨迹；</li>
-                <li>随时间变化的粒子位置、短尾迹和可导出的动画。</li>
-              </ul>
-
-              <h3>本模型不模拟什么</h3>
-              <ul class="plain-list">
-                <li>火药点火、燃烧速率、爆炸压力和气体膨胀；</li>
-                <li>传热、辐射发光、空气阻力和颗粒相互碰撞；</li>
-                <li>金属盐焰色反应。轨迹颜色只是一种可视化编码。</li>
-              </ul>
-
-              <p>
-                真实烟花是燃烧、流动、传热和发光的综合体。这个案例把问题缩到最小：只保留“粒子从哪里出发、往哪里走”。它适合作为粒子追踪模块的第一课，也适合做视觉化展示。
-              </p>
-
-              <aside class="callout callout--note">
-                <p class="callout__label">任务 / 来自 COMSOL 的浪漫</p>
-                <p>用最少的物理，把一场烟花压缩成 250 条轨迹。先看清楚轨迹，再谈真实感。</p>
-              </aside>
-
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
               <h3>学习目标</h3>
               <div class="tree-card" aria-label="粒子追踪学习路线">
                 <div class="tree-row"><span>01 / 模型向导</span><span>3D + Mathematical Particle Tracing</span></div>
@@ -395,23 +315,11 @@
             </header>
 
             <div class="chapter-body">
-<<<<<<< HEAD
-=======
-              <p class="lede">
-                几何只有两个对象：一个球域和一个中心点。球域负责计算边界，中心点负责粒子释放。
-              </p>
-
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
               <h3>2.1 球域与中心点</h3>
               <ul class="plain-list">
                 <li>球体 1：半径 <span class="inline-code">Rdom</span>，中心位于原点；</li>
                 <li>点 1：坐标 (0,0,0)，作为“从点释放”的几何实体；</li>
-<<<<<<< HEAD
                 <li>几何最终使用“形成联合体（Form Union）”，不要改成装配体。</li>
-=======
-                <li>几何最终使用“形成联合体（Form Union）”，不要改成装配体；</li>
-                <li>球体只是计算域和显示边界，不是真实烟花外壳。</li>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
               </ul>
 
               <figure class="diagram-card">
@@ -436,10 +344,6 @@
                   <circle cx="320" cy="180" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
                   <text x="424" y="92" fill="#0f766e" font-size="15">Rdom = 300 m</text>
                   <text x="338" y="205" fill="#334155" font-size="14">点 1 (0,0,0)</text>
-<<<<<<< HEAD
-=======
-                  <text x="320" y="332" text-anchor="middle" fill="#64748b" font-size="13">球体提供计算边界，中心点提供释放位置</text>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
                   <g transform="translate(58 292)" fill="none" stroke-width="1.6" stroke-linecap="round">
                     <path d="M0 26V0" stroke="#2563eb"/>
                     <path d="M0 26h30" stroke="#dc2626"/>
@@ -452,10 +356,6 @@
                   <text x="96" y="322" fill="#64748b" font-size="12">x</text>
                   <text x="66" y="342" fill="#64748b" font-size="12">y</text>
                 </svg>
-<<<<<<< HEAD
-=======
-                <figcaption>球域与中心点示意（自绘，不是 COMSOL 截图）。</figcaption>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
               </figure>
 
               <h3>2.2 全局参数</h3>
@@ -475,14 +375,7 @@
                 </table>
               </div>
 
-<<<<<<< HEAD
               <h3>2.3 数量级检查</h3>
-=======
-              <p>本案例不需要材料属性。粒子的质量在物理场中通过 <span class="inline-code">mp</span> 设置，不涉及铁芯、绕组或空气材料。</p>
-
-              <h3>2.3 数量级检查</h3>
-              <p>先用解析公式判断结果是否可信：</p>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
               <div class="table-wrap" role="region" aria-label="数量级检查表" tabindex="0">
                 <table class="data-table">
                   <thead>
@@ -496,14 +389,6 @@
                   </tbody>
                 </table>
               </div>
-<<<<<<< HEAD
-=======
-
-              <aside class="callout callout--note">
-                <p class="callout__label">检查点</p>
-                <p>Rdom = 300 m 大于 6 s 时的 210 m，因此基准粒子不会在求解结束前触壁。若减小 Rdom 或增大 v0，粒子会提前到达外壁并“消失”。</p>
-              </aside>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
             </div>
           </article>
 
@@ -514,13 +399,6 @@
             </header>
 
             <div class="chapter-body">
-<<<<<<< HEAD
-=======
-              <p class="lede">
-                粒子追踪的核心不是网格，而是三件事：从哪里出发、往哪里走、碰到边界怎么办。
-              </p>
-
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
               <div class="setting-card">
                 <div class="setting-card__head">
                   <p class="setting-card__title">Particle Tracing Settings</p>
@@ -560,58 +438,29 @@
               <ul class="plain-list">
                 <li>右键 <span class="inline-code">pt</span> → Release → Release from Point；</li>
                 <li>几何实体级别选择“点”，只选中心点 1；</li>
-<<<<<<< HEAD
                 <li>释放时间设为 0，只释放一次。</li>
-=======
-                <li>释放时间设为 0，只释放一次，避免每个输出时刻重复释放。</li>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
               </ul>
 
               <h3>3.2 速度分布</h3>
               <ul class="plain-list">
                 <li>Initial velocity 选择 Specify velocity；</li>
                 <li>速度类型选择 Constant speed, spherical，速度填 v0；</li>
-<<<<<<< HEAD
                 <li>速度空间粒子数填 Nvel，采样选择 Deterministic。</li>
-=======
-                <li>速度空间粒子数填 Nvel，采样选择 Deterministic；</li>
-                <li>不要自己用 <span class="inline-code">rand()</span> 拼速度分量，否则方向分布可能不均匀。</li>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
               </ul>
 
               <h3>3.3 外壁与可选重力</h3>
               <ul class="plain-list">
                 <li>Wall 选择球体全部外边界，条件设为 Disappear；</li>
-<<<<<<< HEAD
                 <li>基准模型先不加力；复制模型后再加 Force 1；</li>
                 <li>Force 选择 Directly，Fx=0、Fy=0、Fz=-mp*g_const。</li>
-=======
-                <li>粒子触壁后终止追踪，不反弹、不冻结、不堆积；</li>
-                <li>基准模型先不加力；复制模型后再加 Force 1；</li>
-                <li>Force 选择 Directly，Fx=0、Fy=0、Fz=-mp*g_const；</li>
-                <li>加入重力后，5.4 s 时轨迹整体下坠约 143 m。</li>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
               </ul>
 
               <h3>3.4 网格与求解</h3>
               <ul class="plain-list">
-<<<<<<< HEAD
                 <li>网格使用 Free Tetrahedral，尺寸 Normal；</li>
                 <li>研究输出时间使用 range(0, 0.05, 6)，共 121 个输出时刻；</li>
                 <li>先算无重力基准，再复制模型加重力。</li>
               </ul>
-=======
-                <li>网格使用 Free Tetrahedral，尺寸 Normal 即可；</li>
-                <li>粒子追踪主要基于轨迹，网格不是本案例的重点，但要保证球域完整、中心点和外边界选择正确；</li>
-                <li>研究输出时间使用 range(0, 0.05, 6)，共 121 个输出时刻；</li>
-                <li>先算无重力基准，再复制模型加重力，便于对比。</li>
-              </ul>
-
-              <aside class="callout callout--note">
-                <p class="callout__label">操作提示</p>
-                <p>“Constant speed, spherical”在三维中给出各向同性方向。Deterministic 会生成可重复的方向采样，重复求解时形态不会随机变化。</p>
-              </aside>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
             </div>
           </article>
 
@@ -622,16 +471,7 @@
             </header>
 
             <div class="chapter-body">
-<<<<<<< HEAD
               <h3>4.1 从三帧看形态</h3>
-=======
-              <p class="lede">
-                先看形态，再读数字。动画负责让你看到烟花，表格负责判断结果是否可信。
-              </p>
-
-              <h3>4.1 从三帧看形态</h3>
-              <p>首屏动画展示完整过程；下面三帧分别对应起始、扩散和壳层阶段，用来观察粒子分布。</p>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
 
               <div class="fireworks-gallery">
                 <figure class="shot">
@@ -642,10 +482,6 @@
                       <img src="images/fireworks-start.webp" width="1280" height="720" alt="粒子轨迹动画早期阶段的截帧，粒子团位于画面中心附近。">
                     </span>
                   </a>
-<<<<<<< HEAD
-=======
-                  <figcaption>粒子团较小，轨迹开始向四周拉开。</figcaption>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
                 </figure>
 
                 <figure class="shot">
@@ -656,10 +492,6 @@
                       <img src="images/fireworks-grow.webp" width="1280" height="720" alt="粒子轨迹动画扩散阶段的截帧，粒子向四周铺开。">
                     </span>
                   </a>
-<<<<<<< HEAD
-=======
-                  <figcaption>速度方向近似均匀，开始形成球形壳层。</figcaption>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
                 </figure>
 
                 <figure class="shot">
@@ -670,10 +502,6 @@
                       <img src="images/fireworks-poster.webp" width="1280" height="720" alt="粒子轨迹动画壳层阶段的截帧，粒子铺成球形面。">
                     </span>
                   </a>
-<<<<<<< HEAD
-=======
-                  <figcaption>颜色只用于区分粒子，不代表温度或亮度。</figcaption>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
                 </figure>
               </div>
 
@@ -684,10 +512,6 @@
                     <path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </button>
-<<<<<<< HEAD
-=======
-                <p>首屏为完整结果动画（0–30 s 展示导出）；截帧仅用于观察形态，参数与数值判读以 0–6 s 基准表为准。</p>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
               </div>
 
               <h3>4.2 数值判读</h3>
@@ -707,83 +531,28 @@
               </div>
 
               <h3>4.3 三个公式</h3>
-<<<<<<< HEAD
-=======
-              <p>粒子运动遵循 Newtonian 形式；无外力时匀速直线，加入重力后整团轨迹下坠。</p>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
               <div class="formula">
                 <p><span>Newtonian：d(mp·v)/dt = F</span><span>运动方程</span></p>
                 <p><span>无外力：v = v0，r(t) = v0·t</span><span>5.4 s → 189 m</span></p>
                 <p><span>重力：z(t) = -0.5·g·t²</span><span>5.4 s → -143 m</span></p>
               </div>
-<<<<<<< HEAD
-=======
-
-              <aside class="callout callout--note">
-                <p class="callout__label">颜色说明</p>
-                <p>轨迹颜色可选粒子索引、速度大小或轨迹参数，它只是视觉编码，不是温度、亮度或真实焰色。不要把颜色当成物理结果。</p>
-              </aside>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
             </div>
           </article>
 
           <article class="chapter" id="ch05" aria-labelledby="ch05-title">
             <header class="chapter-head">
               <p class="chapter-meta"><span class="chapter-number">05</span><span>结论</span></p>
-<<<<<<< HEAD
               <h2 id="ch05-title">结论</h2>
-=======
-              <h2 id="ch05-title">结论与适用边界</h2>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
             </header>
 
             <div class="chapter-body">
               <ol class="steps">
-<<<<<<< HEAD
                 <li><div><h3>各向同性速度形成球形壳层</h3></div></li>
                 <li><div><h3>重力让整团轨迹下坠</h3></div></li>
                 <li><div><h3>颜色是编码，不是物理量</h3></div></li>
                 <li><div><h3>这是一个教学简化模型</h3></div></li>
                 <li><div><h3>可以继续扩展</h3></div></li>
               </ol>
-=======
-                <li>
-                  <div>
-                    <h3>各向同性速度形成球形壳层</h3>
-                    <p>250 个粒子从同一点出发，方向在三维中近似均匀，于是 t=5.4 s 时形成半径约 189 m 的球形粒子面。</p>
-                  </div>
-                </li>
-                <li>
-                  <div>
-                    <h3>重力让整团轨迹下坠</h3>
-                    <p>加入 Fz = -mp·g_const 后，粒子不再沿直线匀速运动；5.4 s 时相对无重力轨迹下坠约 143 m，烟花外形明显下沉。</p>
-                  </div>
-                </li>
-                <li>
-                  <div>
-                    <h3>颜色是编码，不是物理量</h3>
-                    <p>轨迹颜色可以按粒子索引、速度或轨迹参数映射，但它不代表温度、亮度或真实焰色。判读结果时要看位置、半径和数量，而不是只看颜色。</p>
-                  </div>
-                </li>
-                <li>
-                  <div>
-                    <h3>这是一个教学简化模型</h3>
-                    <p>它展示了粒子追踪的完整链路：几何点、释放、速度分布、时间求解、轨迹和动画。它不模拟火药燃烧、空气阻力、粒径分布和发光。</p>
-                  </div>
-                </li>
-                <li>
-                  <div>
-                    <h3>可以继续扩展</h3>
-                    <p>增大 Nvel 让烟花更密；增大 v0 或延长 t_end 让烟花更大；复制释放节点做多层花型；对比无重力与有重力两个模型。</p>
-                  </div>
-                </li>
-              </ol>
-
-              <aside class="callout callout--note">
-                <p class="callout__label">适用边界</p>
-                <p>本案例用于理解粒子追踪流程和视觉化展示，不替代真实烟花的燃烧、流体、传热或辐射计算。</p>
-              </aside>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
             </div>
           </article>
 
@@ -804,11 +573,7 @@
                 <li>
                   <div>
                     <h3>全局参数</h3>
-<<<<<<< HEAD
                     <p>在全局定义 → 参数中录入 Rdom、Nvel、v0、mp、t_end、dt。</p>
-=======
-                    <p>在全局定义 → 参数中录入 Rdom、Nvel、v0、mp、t_end、dt；后续节点只引用名称，不重复填数字。</p>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
                   </div>
                 </li>
                 <li>
@@ -850,22 +615,10 @@
                 <li>
                   <div>
                     <h3>保留两个模型</h3>
-<<<<<<< HEAD
                     <p>保留 baseline（无重力）和 gravity（含重力）两个 mph 文件。</p>
                   </div>
                 </li>
               </ol>
-=======
-                    <p>建议保留 baseline（无重力）和 gravity（含重力）两个 mph 文件，便于复核物理扩展的影响。</p>
-                  </div>
-                </li>
-              </ol>
-
-              <aside class="callout callout--note">
-                <p class="callout__label">使用边界</p>
-                <p>本教程用于理解粒子追踪流程和数量级，不替代真实烟花模型、工程验收或安全评估。</p>
-              </aside>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
             </div>
           </article>
         </div>
@@ -877,10 +630,6 @@
         <div>
           <p class="eyebrow">结束</p>
           <h2 id="finish-title">完成</h2>
-<<<<<<< HEAD
-=======
-          <p class="finish-copy">六个内容模块已完成。下一场仿真，回到电磁-热。</p>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
         </div>
         <div class="finish-links">
           <a class="btn btn--primary finish-cta" href="#ch01">
@@ -898,10 +647,6 @@
             </span>
             <span class="case-next__arrow" aria-hidden="true">→</span>
           </a>
-<<<<<<< HEAD
-=======
-          <p class="finish-note">参考：自建《COMSOL 烟花粒子追踪动态仿真操作手册》<br>动画：粒子轨迹_放烟花.mp4</p>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
         </div>
       </div>
     </section>
@@ -926,10 +671,6 @@
     </div>
     <div class="wrap footer-bottom">
       <p>© <span id="year">2026</span> 仿真初级召唤师</p>
-<<<<<<< HEAD
-=======
-      <p>教程依据自建操作手册与 COMSOL 结果动画整理。</p>
->>>>>>> 73cf4d092642bf37ed042d8035cfb5a180dddc57
     </div>
   </footer>
 
