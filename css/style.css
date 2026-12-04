@@ -5212,3 +5212,514 @@ textarea {
       linear-gradient(180deg, rgba(11, 17, 22, 0.45) 0%, rgba(11, 17, 22, 0.12) 32%, rgba(11, 17, 22, 0.5) 100%);
   }
 }
+
+/* =========================================================
+   Case 02 — fireworks particle tracing
+   ========================================================= */
+
+body.case02 {
+  --case02: #2dd4bf;
+  --case02-soft: rgba(45, 212, 191, 0.12);
+  --case02-ink: #0f766e;
+}
+
+/* Case links in the header navigation */
+
+.primary-nav .nav-case {
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.primary-nav .nav-case[aria-current="page"] {
+  color: var(--accent);
+}
+
+.primary-nav .nav-case[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.primary-nav .nav-divider {
+  width: 1px;
+  height: 14px;
+  flex: none;
+  background: var(--line-strong);
+}
+
+/* Case links in the mobile directory */
+
+.mobile-menu__cases {
+  display: grid;
+  gap: 8px;
+  margin: 2px 0 24px;
+}
+
+.mobile-menu__cases a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.mobile-menu__cases a span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 24px;
+  flex: none;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+
+.mobile-menu__cases a[aria-current="page"] {
+  border-color: #93c5fd;
+  background: var(--accent-soft);
+  color: #1d4ed8;
+}
+
+.mobile-menu__cases a[aria-current="page"] span {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Case 02 cover */
+
+.hero--case02 {
+  background:
+    radial-gradient(44% 56% at 78% 28%, rgba(45, 212, 191, 0.16), transparent 72%),
+    radial-gradient(34% 42% at 88% 76%, rgba(37, 99, 235, 0.18), transparent 76%),
+    #0b1116;
+}
+
+.hero--case02 .hero-flux-bg img {
+  filter: invert(1) grayscale(1) contrast(1.1) blur(5px);
+  opacity: 0.16;
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse 60% 64% at 68% 46%, #000 6%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 64% at 68% 46%, #000 6%, transparent 76%);
+}
+
+.hero--case02 .kicker-line {
+  background: var(--case02);
+}
+
+.hero--case02 .hero-signal {
+  border-color: rgba(45, 212, 191, 0.32);
+  background: rgba(45, 212, 191, 0.07);
+  color: var(--case02);
+}
+
+.hero--case02 .hero-signal__dot {
+  background: var(--case02);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.12);
+}
+
+.hero--case02 .hero-signal__sep {
+  background: rgba(45, 212, 191, 0.3);
+}
+
+.hero-title--case02 .hero-title__brand {
+  font-size: clamp(4rem, 6.6vw, 6.6rem);
+  letter-spacing: -0.06em;
+}
+
+.hero-title--case02 .hero-title__cn {
+  max-width: 12em;
+}
+
+.hero-reference--source {
+  max-width: 48ch;
+  margin-top: 14px;
+  border-left-color: rgba(45, 212, 191, 0.58);
+  color: rgba(248, 250, 252, 0.58);
+  font-size: 13.5px;
+}
+
+.hero-reference--source .hero-reference__label {
+  color: var(--case02);
+}
+
+.hero--case02 .hero-facts div:first-child dd {
+  color: var(--case02);
+}
+
+.hero-byline {
+  margin-top: 22px;
+  color: rgba(248, 250, 252, 0.4);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+/* Result video viewer */
+
+.hero--case02 .hero-viewer {
+  align-self: center;
+  margin: 0;
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+  overflow: hidden;
+  border-color: rgba(248, 250, 252, 0.16);
+  border-radius: 18px;
+  background: #0f1b22;
+  box-shadow:
+    0 35px 90px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(45, 212, 191, 0.08);
+}
+
+.hero--case02 .hero-viewer::before,
+.hero--case02 .hero-viewer::after {
+  display: none;
+}
+
+.hero--case02 .viewer-bar {
+  min-height: 42px;
+  background: rgba(15, 27, 34, 0.94);
+}
+
+.hero--case02 .viewer-bar span:first-child {
+  color: rgba(248, 250, 252, 0.66);
+}
+
+.hero--case02 .viewer-bar span:nth-child(2) {
+  color: var(--case02);
+}
+
+.fireworks-viewer__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #fff;
+}
+
+.fireworks-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
+.fireworks-video__toggle {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: rgba(11, 17, 22, 0.72);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.fireworks-video__toggle:hover {
+  background: var(--case02);
+  color: #062a26;
+  border-color: transparent;
+  transform: translateY(-1px);
+}
+
+.fireworks-video__toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.fireworks-video__toggle .icon-play {
+  display: none;
+}
+
+.fireworks-video__toggle.is-paused .icon-pause {
+  display: none;
+}
+
+.fireworks-video__toggle.is-paused .icon-play {
+  display: block;
+}
+
+.viewer-foot--case02 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 15px;
+  border-top: 1px solid rgba(248, 250, 252, 0.12);
+  color: rgba(248, 250, 252, 0.45);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.viewer-foot--case02 span:last-child {
+  color: var(--case02);
+}
+
+.fireworks-viewer__note {
+  padding: 0 15px 14px;
+  color: rgba(248, 250, 252, 0.38);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+/* Roadmap quote */
+
+.roadmap-quote {
+  margin-top: 18px;
+  padding: 10px 14px;
+  border-left: 2px solid var(--case02, #2dd4bf);
+  background: var(--case02-soft, rgba(45, 212, 191, 0.12));
+  color: var(--case02-ink, #0f766e);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Geometry diagram */
+
+.diagram-card {
+  margin: 26px 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.diagram-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.diagram-card__head span:last-child {
+  color: var(--accent);
+}
+
+.diagram-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #f8fafc;
+}
+
+.diagram-card figcaption {
+  padding: 11px 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+/* Three-frame result gallery */
+
+.fireworks-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.fireworks-gallery .shot {
+  min-width: 0;
+}
+
+.fireworks-gallery .shot-media {
+  aspect-ratio: 16 / 9;
+}
+
+.fireworks-gallery .shot-media img {
+  object-fit: cover;
+}
+
+.fireworks-gallery figcaption {
+  padding: 8px 2px 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.fireworks-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+  margin: 24px 0 34px;
+}
+
+.fireworks-actions p {
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+/* Video lightbox */
+
+.video-dialog {
+  width: min(1120px, calc(100vw - 36px));
+}
+
+.video-dialog__media {
+  padding: 10px;
+}
+
+.video-dialog__media video {
+  display: block;
+  width: 100%;
+  max-height: calc(92dvh - 70px);
+  background: #000;
+}
+
+/* Next-case card in the dark finish section */
+
+.case-next {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  max-width: 430px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.case-next:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.case-next__media {
+  width: 98px;
+  aspect-ratio: 16 / 10;
+  flex: none;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #0b1116;
+}
+
+.case-next__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case-next__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.case-next__label {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+}
+
+.case-next strong {
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+
+.case-next small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.case-next__arrow {
+  margin-left: auto;
+  padding-right: 4px;
+  color: var(--case02, #2dd4bf);
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Case 02 responsive adjustments */
+
+@media (max-width: 1180px) {
+  .hero--case02 .hero-viewer {
+    width: min(100%, 760px);
+    justify-self: start;
+  }
+}
+
+@media (max-width: 900px) {
+  .fireworks-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fireworks-gallery figure:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-title--case02 .hero-title__brand {
+    font-size: clamp(3.2rem, 15vw, 4.6rem);
+  }
+
+  .hero-reference--source {
+    font-size: 13px;
+  }
+
+  .fireworks-viewer__note {
+    font-size: 10.5px;
+  }
+
+  .fireworks-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fireworks-gallery figure:last-child {
+    grid-column: auto;
+  }
+
+  .fireworks-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .case-next {
+    max-width: none;
+  }
+
+  .case-next__media {
+    width: 82px;
+  }
+}
