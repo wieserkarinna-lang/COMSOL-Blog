@@ -137,8 +137,103 @@
     });
   }
 
+  /* ---------- Result video ---------- */
+  const heroVideo = document.querySelector(".fireworks-video");
+  const videoToggle = document.querySelector("[data-video-toggle]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const syncVideoToggle = () => {
+    if (!heroVideo || !videoToggle) return;
+    const paused = heroVideo.paused;
+    videoToggle.classList.toggle("is-paused", paused);
+    videoToggle.setAttribute("aria-label", paused ? "播放结果动画" : "暂停结果动画");
+  };
+
+  if (heroVideo) {
+    const playHeroVideo = () => {
+      heroVideo.play().catch(() => syncVideoToggle());
+    };
+
+    if (!reduceMotion.matches) playHeroVideo();
+
+    if (videoToggle) {
+      videoToggle.addEventListener("click", () => {
+        if (heroVideo.paused) playHeroVideo();
+        else heroVideo.pause();
+      });
+    }
+
+    heroVideo.addEventListener("play", syncVideoToggle);
+    heroVideo.addEventListener("pause", syncVideoToggle);
+    syncVideoToggle();
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+              heroVideo.pause();
+            } else if (!reduceMotion.matches && !document.querySelector("dialog[open]")) {
+              playHeroVideo();
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      observer.observe(heroVideo);
+    }
+
+    if (typeof reduceMotion.addEventListener === "function") {
+      reduceMotion.addEventListener("change", () => {
+        if (reduceMotion.matches) heroVideo.pause();
+      });
+    }
+  }
+
+  const videoDialog = document.getElementById("video-dialog");
+  const dialogVideo = document.getElementById("video-dialog-video");
+  const videoDialogClose = document.getElementById("video-dialog-close");
+  const videoOpeners = Array.from(document.querySelectorAll("[data-video-open]"));
+  let videoTrigger = null;
+
+  const closeVideoDialog = () => {
+    if (!videoDialog || !videoDialog.open) return;
+    videoDialog.close();
+  };
+
+  if (videoDialog && dialogVideo && videoDialogClose) {
+    videoOpeners.forEach((button) => {
+      button.addEventListener("click", () => {
+        if (typeof videoDialog.showModal !== "function") return;
+        videoTrigger = button;
+        if (heroVideo) heroVideo.pause();
+        videoDialog.showModal();
+        lockPage();
+        dialogVideo.currentTime = 0;
+        dialogVideo.play().catch(() => {});
+        videoDialogClose.focus();
+      });
+    });
+
+    videoDialogClose.addEventListener("click", closeVideoDialog);
+
+    videoDialog.addEventListener("click", (event) => {
+      if (event.target === videoDialog) closeVideoDialog();
+    });
+
+    videoDialog.addEventListener("close", () => {
+      dialogVideo.pause();
+      dialogVideo.currentTime = 0;
+      unlockPage();
+      if (videoTrigger && typeof videoTrigger.focus === "function") {
+        videoTrigger.focus();
+      }
+    });
+  }
+
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
+    if (videoDialog && videoDialog.open) closeVideoDialog();
     if (imageDialog && imageDialog.open) closeImageDialog();
     if (menu && menu.open) closeMenu();
   });
